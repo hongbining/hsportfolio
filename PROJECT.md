@@ -32,17 +32,16 @@ app/
   not-found.tsx / robots.ts / sitemap.ts
 components/
   sections/             홈 섹션들 (hero, core-strengths, case-studies, case-study-card, approach, about, contact-cta,
-                        architecture-background(hero 배경))  ※ capabilities, tech-stack = 휴면(10장 참고)
+                        architecture-background(hero 배경))
   layout/               logo, main-nav, mobile-nav, site-header, site-footer, theme-provider, theme-toggle
   architecture-flow.tsx 아키텍처 파이프라인 다이어그램(로고/아이콘 노드 + 화살표)
   troubleshooting.tsx   Problem·Cause·Solution·Result 카드
   career-timeline.tsx   경력 타임라인(역할·담당·성장)
   tech-stack-groups.tsx 기술 스택 6그룹
   project-overview.tsx  케이스 스터디 Overview 카드(역할/기간/팀규모/배포환경/기술)
-  overline / section / section-heading / container / social-links / motion/reveal(Framer fade)
-  icons/brand-icons.tsx GitHub/LinkedIn/X SVG(현재 소셜 미노출로 사실상 휴면)
+  overline / section / section-heading / container / motion/reveal(Framer fade)
   seo/profile-json-ld.tsx  Person JSON-LD
-  ui/                   shadcn 프리미티브 (badge, button, card, separator)
+  ui/                   shadcn 프리미티브 (badge, button, card)
 lib/
   site-config.ts        사이트 전역 콘텐츠(신원/네비/Hero/역량/원칙/기술/경력) — 단일 소스
   projects.ts           4개 케이스 스터디 데이터(Project[]) + 조회 헬퍼
@@ -54,13 +53,12 @@ public/logos/           브랜드 로고 SVG: nextjs, spring, mysql, cloudflare 
 ## 4. 콘텐츠 모델 (텍스트를 바꾸려면 여기만 고치면 됨)
 ### `lib/site-config.ts` → `siteConfig`
 - 신원: `name`("길홍석"), `initials`("길"), `role`, `yearsOfExperience`(8), `email`, `url`, `location`, `description`(메타), `headline`(Hero 제목), `subheadline`, `availability`
-- `about[]` (소개 문단), `nav[]`(앵커: #work/#approach/#about/#contact), `socials[]`(**현재 빈 배열** → 아이콘 미노출)
+- `about[]` (소개 문단), `nav[]`(앵커: **루트 기준** `/#work` `/#approach` `/#about` `/#contact` — 서브라우트에서도 홈 섹션으로 이동)
 - `techStack[]`(Hero 칩), `stats[]`(Hero 지표 타일, 예: 8+/단독/팀장/4), `heroKeywords[]`
 - `coreStrengths[]`(Core Strength 7개 카드, `icon`은 lucide 키) — **홈에서 사용**
 - `principles[]`(일하는 방식 5개 원칙) — Approach에서 사용
 - `skills[]`(기술 스택 6그룹) — TechStackGroups에서 사용
 - `experience[]`(경력 4곳: 큐브에이/트라이코코리아/라온텍/BEAUTY PLUS, `highlights[]` 포함) — CareerTimeline에서 사용
-- `capabilities[]` — **휴면(미사용)**. CoreStrengths가 대체함.
 
 ### `lib/projects.ts` → `Project[]` (4개, `getAllProjects`/`getProjectBySlug`/`getProjectSlugs`)
 각 프로젝트는 **케이스 스터디 서사 아크**로 렌더됩니다. 필드(타입은 `lib/types.ts`):
@@ -74,7 +72,7 @@ architecture(설계 설명 문자열), architectureFlow[](다이어그램 노드
 coreFeatures[](구현: {title, detail}),
 tradeoffs[]({choice, cost}), troubleshooting[]({problem, cause, solution, result}),
 impact[](결과/성과 — 검증 가능한 사실만), lessonsLearned[](회고),
-stack[], links[], featured, codeHighlight(**휴면**: 데이터만 있고 렌더 안 함)
+stack[]
 ```
 `architectureFlow` 노드: `logo`가 있으면 `/public/logos/*.svg`(흰 칩), 없으면 `icon`(lucide) + 일부 브랜드 컬러(aws/leaflet 등).
 
@@ -113,7 +111,7 @@ stack[], links[], featured, codeHighlight(**휴면**: 데이터만 있고 렌더
 
 ## 8. Next.js 16 주의사항 (하드-원)
 - `params`/`searchParams`는 **Promise** → `await` 필요.
-- `lucide-react` v1.22는 **브랜드 아이콘(Github/Linkedin/Twitter) 미제공** → `components/icons/brand-icons.tsx`에 인라인 SVG.
+- `lucide-react` v1.22는 **브랜드 아이콘(Github/Linkedin/Twitter) 미제공** — 소셜 링크를 다시 넣으려면 인라인 SVG로 직접 추가해야 함.
 - 문서의 `unstable_instant` / Cache Components 힌트는 **이 정적 사이트엔 함정** → 추가하지 말 것.
 - `app/globals.css`는 `--font-sans: var(--font-geist-sans)`로 폰트 변수 연결(초기 스캐폴드 버그 수정됨).
 - OG 이미지·favicon은 한글 렌더 처리 필요(OG는 Noto Sans KR fetch, favicon은 SVG 텍스트).
@@ -122,12 +120,9 @@ stack[], links[], featured, codeHighlight(**휴면**: 데이터만 있고 렌더
 - `main`에 push → Vercel 자동 배포. 커밋 메시지 말미에 Co-Authored-By 트레일러 사용.
 - Windows/Git Bash 환경(CRLF 경고는 무시 가능).
 
-## 10. 휴면(미사용) 코드 — 있지만 어디서도 import 안 됨
-아래는 과거 구조의 잔재로 **현재 렌더되지 않음**. 새로 추가 시 중복 주의, 필요 없으면 삭제 후보:
-- `components/sections/capabilities.tsx` (+ `siteConfig.capabilities`) — CoreStrengths로 대체됨
-- `components/sections/tech-stack.tsx` (`TechStack`) — TechStackGroups로 대체됨
-- `components/code-block.tsx` (+ `Project.codeHighlight` 데이터) — 코드 하이라이트 섹션 제거됨
-- `components/page-header.tsx`
-- `components/icons/brand-icons.tsx` — `social-links.tsx`가 import하나 `siteConfig.socials`가 빈 배열이라 렌더 결과 없음
-- `public/`의 create-next-app 기본 SVG(file/globe/next/vercel/window)
-```
+## 10. 정리 이력 & 남은 정리 후보
+- **2026-07 코드 리뷰에서 휴면 코드 삭제 완료** — 현재 미사용(dead) 컴포넌트 없음:
+  `capabilities.tsx`(+`siteConfig.capabilities`), `tech-stack.tsx`, `code-block.tsx`(+`Project.codeHighlight`),
+  `page-header.tsx`, `social-links.tsx`, `icons/brand-icons.tsx`, `ui/separator.tsx`,
+  `getFeaturedProjects()`(+`Project.featured`), `Project.links`(+`ProjectLink`), `SocialLink`/`siteConfig.socials`.
+- **남은 정리 후보**: `public/`의 create-next-app 기본 SVG(file/globe/next/vercel/window) — 미사용이면 삭제 가능.

@@ -12,23 +12,25 @@ interface RevealProps {
 
 /**
  * Fades and slides its children in once they enter the viewport.
- * Respects `prefers-reduced-motion` by rendering static content.
+ * Respects `prefers-reduced-motion`: `initial={false}` keeps the server and the
+ * first client render identical (no inline opacity/transform), so there is no
+ * hydration mismatch, and the entrance animation is skipped entirely.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion()
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>
-  }
 
   // Deliberately understated: a soft fade with a 6px rise. No flashy motion.
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 6 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.5,
+        delay,
+        ease: "easeOut",
+      }}
     >
       {children}
     </motion.div>

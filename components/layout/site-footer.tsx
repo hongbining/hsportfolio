@@ -1,5 +1,6 @@
+import Link from "next/link"
+
 import { Container } from "@/components/container"
-import { SocialLinks } from "@/components/social-links"
 import { siteConfig } from "@/lib/site-config"
 
 export function SiteFooter() {
@@ -17,21 +18,19 @@ export function SiteFooter() {
           </div>
 
           <nav
-            aria-label="Footer"
+            aria-label="바닥글 메뉴"
             className="flex flex-wrap items-center gap-x-5 gap-y-2"
           >
             {siteConfig.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.title}
-              </a>
+              </Link>
             ))}
           </nav>
-
-          <SocialLinks />
         </div>
       </Container>
     </footer>

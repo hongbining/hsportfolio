@@ -189,8 +189,6 @@ const projects: Project[] = [
       "JUnit5",
       "Playwright",
     ],
-    links: [],
-    featured: true,
   },
   {
     slug: "cj-gis-platform",
@@ -277,7 +275,7 @@ const projects: Project[] = [
     impact: [
       "GeoTIFF→타일 파이프라인으로 대용량 이미지를 서비스 가능한 지도로 변환.",
       "GDAL 전처리 + S3/CloudFront로 조회 부하를 최소화.",
-      "GIS·대용량 이미지·AWS 인프라 설계를 1인으로 수행.",
+      "GIS·대용량 이미지·AWS 인프라 파트를 팀 내에서 단독 담당·설계.",
     ],
     lessonsLearned: [
       "대용량 이미지는 '언제 변환하느냐'가 성능을 가른다 — 조회 시점이 아니라 업로드·전처리 시점으로 옮겼습니다.",
@@ -293,12 +291,10 @@ const projects: Project[] = [
       "Java",
       "Spring Boot",
     ],
-    links: [],
-    featured: true,
   },
   {
     slug: "tvchosun",
-    title: "TV조선 홈페이지 리뉴얼",
+    title: "TV조선 계열 6개 사이트 리뉴얼",
     domain: "콘텐츠 서비스 · 결제",
     order: 3,
     year: 2024,
@@ -386,8 +382,6 @@ const projects: Project[] = [
       "운영 중 서비스는 '전환 중에도 멈추지 않는 것'이 가장 어렵다 — 결제와 콘텐츠를 분리해 장애 전파를 줄였습니다.",
     ],
     stack: ["Java 17", "Spring Boot", "JSP", "jQuery", "이니시스", "YouTube API"],
-    links: [],
-    featured: true,
   },
   {
     slug: "hugreen",
@@ -476,18 +470,12 @@ const projects: Project[] = [
       "관리자 시스템은 화려함보다 '실수 없이 빠른 처리'가 핵심 — 운영 동선을 기준으로 설계했습니다.",
     ],
     stack: ["Java 17", "Spring Boot", "JSP", "jQuery", "알림톡", "메일"],
-    links: [],
-    featured: true,
   },
 ]
 
 /** 홈 정렬 순서대로 반환. */
 export function getAllProjects(): Project[] {
   return [...projects].sort((a, b) => a.order - b.order)
-}
-
-export function getFeaturedProjects(): Project[] {
-  return getAllProjects().filter((project) => project.featured)
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

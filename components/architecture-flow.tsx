@@ -19,10 +19,12 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import type { ArchitectureNode } from "@/lib/types"
+import type { ArchitectureIconKey, ArchitectureNode } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
-const icons: Record<string, LucideIcon> = {
+// `satisfies` forces this map to cover exactly the ArchitectureIconKey union,
+// so a typo'd icon key in projects data becomes a compile error.
+const icons = {
   code2: Code2,
   shield: ShieldCheck,
   spring: Leaf,
@@ -40,7 +42,7 @@ const icons: Record<string, LucideIcon> = {
   cms: LayoutDashboard,
   automation: Workflow,
   notify: Bell,
-}
+} satisfies Record<ArchitectureIconKey, LucideIcon>
 
 // 로고가 없는 노드는 브랜드 컬러 아이콘으로. (literal 클래스 → Tailwind가 생성)
 const iconColor: Record<string, string> = {

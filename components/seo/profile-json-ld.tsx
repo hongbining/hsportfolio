@@ -11,9 +11,6 @@ export function ProfileJsonLd() {
     url: siteConfig.url,
     email: `mailto:${siteConfig.email}`,
     knowsAbout: siteConfig.techStack,
-    sameAs: siteConfig.socials
-      .filter((social) => social.href.startsWith("http"))
-      .map((social) => social.href),
   }
 
   return (

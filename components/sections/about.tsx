@@ -18,15 +18,15 @@ export function About() {
           id="about-heading"
           eyebrow="소개 · 경력"
           title="기능을 넘어, 시스템을 설계하고 운영합니다."
-          description="8년간 SI·공공·콘텐츠·GIS·B2B 도메인에서 설계부터 개발, 배포, 운영까지 책임져 왔습니다."
+          description="8년 이상 SI·공공·콘텐츠·GIS·B2B 도메인에서 설계부터 개발, 배포, 운영까지 책임져 왔습니다."
         />
       </Reveal>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <div className="space-y-4 text-base leading-relaxed text-foreground/80 text-pretty">
-            {siteConfig.about.map((paragraph) => (
-              <p key={paragraph.slice(0, 16)}>{paragraph}</p>
+            {siteConfig.about.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
             ))}
           </div>
         </Reveal>

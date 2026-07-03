@@ -6,7 +6,7 @@ export const alt = `${siteConfig.name} — ${siteConfig.role}`
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-const subtitle = `${siteConfig.role} · ${siteConfig.yearsOfExperience}년`
+const subtitle = `${siteConfig.role} · ${siteConfig.yearsOfExperience}년 이상`
 
 // Load only the glyphs we need (text-subset) so the Korean font stays tiny.
 async function loadKoreanFont(text: string): Promise<ArrayBuffer> {
@@ -102,7 +102,7 @@ export default async function OpengraphImage() {
               : "Reliable systems for enterprise teams."}
           </div>
           <div style={{ fontSize: 30, color: "#a1a1a1" }}>
-            {showKorean ? subtitle : "Full Stack Developer · 8 yrs"}
+            {showKorean ? subtitle : "Full Stack Developer · 8+ yrs"}
           </div>
         </div>
       </div>

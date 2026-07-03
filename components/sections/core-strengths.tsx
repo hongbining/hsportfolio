@@ -13,8 +13,11 @@ import { Section } from "@/components/section"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/motion/reveal"
 import { siteConfig } from "@/lib/site-config"
+import type { CoreStrengthIconKey } from "@/lib/types"
 
-const icons: Record<string, LucideIcon> = {
+// `satisfies` forces this map to cover exactly the CoreStrengthIconKey union,
+// so a typo'd icon key in site-config becomes a compile error.
+const icons = {
   network: Network,
   layers: Layers,
   globe: Globe,
@@ -22,7 +25,7 @@ const icons: Record<string, LucideIcon> = {
   users: Users,
   boxes: Boxes,
   gauge: Gauge,
-}
+} satisfies Record<CoreStrengthIconKey, LucideIcon>
 
 /** Hero 바로 아래 — 한눈에 읽히는 핵심 역량. */
 export function CoreStrengths() {
@@ -33,7 +36,7 @@ export function CoreStrengths() {
           id="strengths-heading"
           eyebrow="핵심 역량"
           title="설계부터 운영까지, 한 사람이 끝까지"
-          description="8년간 실제로 책임져 온 역량입니다. 기능이 아니라 시스템을 만듭니다."
+          description="8년 이상 실제로 책임져 온 역량입니다. 기능이 아니라 시스템을 만듭니다."
         />
       </Reveal>
 

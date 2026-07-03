@@ -1,19 +1,20 @@
-export type SocialPlatform = "github" | "linkedin" | "x" | "email"
-
-export interface SocialLink {
-  platform: SocialPlatform
-  label: string
-  href: string
-}
-
 export interface NavItem {
   title: string
   href: string
 }
 
+/** Keys of the lucide icon map in components/sections/core-strengths.tsx. */
+export type CoreStrengthIconKey =
+  | "network"
+  | "layers"
+  | "globe"
+  | "server"
+  | "users"
+  | "boxes"
+  | "gauge"
+
 export interface CoreStrength {
-  /** lucide icon key. */
-  icon: string
+  icon: CoreStrengthIconKey
   title: string
   description: string
 }
@@ -36,14 +37,6 @@ export interface ExperienceItem {
   description: string
   /** 담당 업무 · 성장한 부분 (timeline bullets). */
   highlights: string[]
-}
-
-export type ProjectLinkType = "live" | "source" | "case-study"
-
-export interface ProjectLink {
-  type: ProjectLinkType
-  label: string
-  href: string
 }
 
 export interface TechnicalDecision {
@@ -71,12 +64,32 @@ export interface CoreFeature {
   detail: string
 }
 
+/** Keys of the lucide icon map in components/architecture-flow.tsx. */
+export type ArchitectureIconKey =
+  | "code2"
+  | "shield"
+  | "spring"
+  | "layers"
+  | "database"
+  | "storage"
+  | "hdd"
+  | "settings"
+  | "image"
+  | "cdn"
+  | "map"
+  | "users"
+  | "server"
+  | "payment"
+  | "cms"
+  | "automation"
+  | "notify"
+
 /** One node in a visual architecture pipeline (e.g. Spring Boot → GDAL → S3). */
 export interface ArchitectureNode {
   label: string
   tech?: string
   /** semantic icon key (mapped to a lucide icon in ArchitectureFlow). */
-  icon?: string
+  icon?: ArchitectureIconKey
   /** brand logo path under /public (e.g. "/logos/spring.svg"); takes precedence. */
   logo?: string
 }
@@ -133,6 +146,4 @@ export interface Project {
   /** 회고 — what you'd carry into the next system. */
   lessonsLearned: string[]
   stack: string[]
-  links: ProjectLink[]
-  featured: boolean
 }

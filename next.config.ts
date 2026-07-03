@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: fileURLToPath(new URL(".", import.meta.url)),
   },
+  // framer-motion is not in Next's default optimizePackageImports list; add it so
+  // the single Reveal animation doesn't pull the full barrel into the client bundle.
+  experimental: {
+    optimizePackageImports: ["framer-motion"],
+  },
 }
 
 export default nextConfig

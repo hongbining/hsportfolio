@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/container"
 import { Logo } from "@/components/layout/logo"
@@ -20,7 +22,7 @@ export function SiteHeader() {
             />
             <ThemeToggle />
             <Button asChild size="sm" className="ml-1 hidden md:inline-flex">
-              <a href="#contact">연락하기</a>
+              <Link href="/#contact">연락하기</Link>
             </Button>
             <MobileNav />
           </div>

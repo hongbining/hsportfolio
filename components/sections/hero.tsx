@@ -48,13 +48,16 @@ export function Hero() {
           <Reveal delay={0.15} className="w-full">
             <dl className="grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
               {siteConfig.stats.map((stat) => (
-                <div key={stat.label} className="bg-background p-4">
-                  <dd className="font-heading text-2xl font-semibold tracking-tight">
-                    {stat.value}
-                  </dd>
+                <div
+                  key={stat.label}
+                  className="flex flex-col-reverse bg-background p-4"
+                >
                   <dt className="mt-1 text-xs text-muted-foreground text-pretty">
                     {stat.label}
                   </dt>
+                  <dd className="font-heading text-2xl font-semibold tracking-tight">
+                    {stat.value}
+                  </dd>
                 </div>
               ))}
             </dl>

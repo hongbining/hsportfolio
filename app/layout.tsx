@@ -95,7 +95,7 @@ export default function RootLayout({
             본문 바로가기
           </a>
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <SiteFooter />

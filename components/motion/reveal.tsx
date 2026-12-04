@@ -24,6 +24,8 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     const el = ref.current
     if (!el) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // Anchor entry: the browser scrolls to the hash after this runs, so the target would fade in.
+    if (window.location.hash) return
     // Already on screen (or scrolled past) at hydration: hiding it now would flash.
     if (el.getBoundingClientRect().top < window.innerHeight) return
 

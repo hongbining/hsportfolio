@@ -50,6 +50,8 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       className={cn(
         "transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none",
         "data-[reveal=hidden]:translate-y-1.5 data-[reveal=hidden]:opacity-0",
+        // Print/PDF must show everything at once, so no transition from the hidden state.
+        "print:transition-none print:data-[reveal=hidden]:translate-y-0 print:data-[reveal=hidden]:opacity-100",
         className,
       )}
     >

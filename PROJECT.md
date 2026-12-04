@@ -13,7 +13,7 @@
 
 ## 2. 기술 스택 & 실행
 - **Next.js 16** (App Router, React Server Components) · **React 19** · **TypeScript(strict)**
-- **Tailwind CSS v4** · **shadcn/ui**(`radix-ui` 통합 패키지 기반) · **Framer Motion**(은은한 fade만) · **lucide-react**
+- **Tailwind CSS v4** · **shadcn/ui**(`radix-ui` 통합 패키지 기반) · **lucide-react**
 - 패키지 매니저: **npm**
 - 스크립트: `npm run dev` / `npm run build` / `npm run start` / `npm run lint`
 - **빌드 게이트(수정 후 항상 통과해야 함)**: `npx tsc --noEmit` → `npm run lint` → `npm run build`
@@ -106,7 +106,7 @@ stack[]
 - **Server Components 기본.** `"use client"`는 상호작용에만: `theme-provider`, `theme-toggle`, `mobile-nav`, `motion/reveal`.
 - **Tailwind만 사용, 인라인 스타일 금지.** 예외: `opengraph-image.tsx`(Satori가 인라인 스타일만 지원).
 - **새 라이브러리 추가 금지.** 다이어그램·코드블록·로고 모두 순수 CSS/정적 SVG로 구현.
-- Framer Motion은 fade/subtle만(`Reveal`).
+- 모션은 CSS transition 기반 fade/subtle만(`Reveal`, 의존성 없음).
 - 컴포넌트는 재사용 가능하게 분리, 파일 200줄 내외 지향, 접근성(ARIA)·SEO·모바일 우선.
 
 ## 8. Next.js 16 주의사항 (하드-원)
